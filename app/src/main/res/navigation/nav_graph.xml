@@ -14,31 +14,27 @@
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
             app:destination="@id/SecondFragment" />
+
         <action
             android:id="@+id/action_FirstFragment_to_AiFragment"
             app:destination="@id/AiFragment" />
     </fragment>
-    <fragment
-        android:id="@+id/SecondFragment"
-        android:name="com.example.fragments.SecondFragment"
-        android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_second">
 
-        <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
-    </fragment>
     <fragment
         android:id="@+id/AiFragment"
         android:name="com.example.fragments.AiFragment"
         android:label="AI"
         tools:layout="@layout/fragment_empty">
+
         <action
             android:id="@+id/action_AiFragment_to_SecondFragment"
             app:destination="@id/SecondFragment" />
     </fragment>
 
-    <action
-        android:id="@+id/action_FirstFragment_to_AiFragment"
-        app:destination="@id/AiFragment" />
+    <fragment
+        android:id="@+id/SecondFragment"
+        android:name="com.example.fragments.SecondFragment"
+        android:label="@string/second_fragment_label"
+        tools:layout="@layout/fragment_second" />
+
 </navigation>

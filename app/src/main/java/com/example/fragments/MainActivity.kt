@@ -9,6 +9,7 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.example.fragments.databinding.ActivityMainBinding
 
@@ -17,37 +18,29 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        // Android restores fragments after process death or config changes.
-        supportFragmentManager.registerFragmentLifecycleCallbacks(
-            object : androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
-                override fun onFragmentPreAttached(fm: androidx.fragment.app.FragmentManager, f: Fragment, context: android.content.Context) {
-                    android.util.Log.d("FRAG", "preAttach ${f::class.java.simpleName} hash=${System.identityHashCode(f)}")
-                }
-                override fun onFragmentCreated(fm: androidx.fragment.app.FragmentManager, f: Fragment, savedInstanceState: Bundle?) {
-                    android.util.Log.d("FRAG", "created ${f::class.java.simpleName} saved=${savedInstanceState != null}")
-                }
-                override fun onFragmentDestroyed(fm: androidx.fragment.app.FragmentManager, f: Fragment) {
-                    android.util.Log.d("FRAG", "destroyed ${f::class.java.simpleName}")
-                }
-            },
-            true
-        )
 
         setSupportActionBar(binding.toolbar)
 
         val navController = findNavController(R.id.nav_host_fragment_content_main)
-        appBarConfiguration = AppBarConfiguration(navController.graph)
+        appBarConfiguration = AppBarConfiguration(setOf(R.id.FirstFragment))
         setupActionBarWithNavController(navController, appBarConfiguration)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.fab.isVisible = destination.id == R.id.FirstFragment
+            // or: destination.id != R.id.AiFragment && destination.id != R.id.SecondFragment
+        }
 
         binding.fab.setOnClickListener { view ->
             Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
                 .setAction("Action", null)
-                .setAnchorView(R.id.fab).show()
+                .setAnchorView(R.id.fab)
+                .show()
         }
     }
 
