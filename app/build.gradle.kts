@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.composeCompiler)
 }
 
 android {
@@ -37,6 +38,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 }
 
@@ -50,4 +52,19 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // Compose BOM (keeps versions aligned)
+    implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+
+    // Needed for ComposeView inside Fragments
+    implementation("androidx.compose.ui:ui-viewbinding") // optional, if you want Compose + ViewBinding interop
+    implementation("androidx.activity:activity-compose:1.9.3") // optional, but commonly used
+    debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // If you use ViewModel in composables
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 }

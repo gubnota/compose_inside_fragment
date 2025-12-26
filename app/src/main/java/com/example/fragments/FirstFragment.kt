@@ -35,6 +35,11 @@ class FirstFragment : Fragment() {
         binding.buttonFirst.setOnClickListener {
             findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
         }
+
+        binding.buttonAi.setOnClickListener {
+            findNavController()
+                .navigate(R.id.action_FirstFragment_to_AiFragment)
+        }
     }
 
     override fun onDestroyView() {

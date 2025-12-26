@@ -9,6 +9,7 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
+import androidx.fragment.app.Fragment
 import com.example.fragments.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -21,6 +22,21 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Android restores fragments after process death or config changes.
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentPreAttached(fm: androidx.fragment.app.FragmentManager, f: Fragment, context: android.content.Context) {
+                    android.util.Log.d("FRAG", "preAttach ${f::class.java.simpleName} hash=${System.identityHashCode(f)}")
+                }
+                override fun onFragmentCreated(fm: androidx.fragment.app.FragmentManager, f: Fragment, savedInstanceState: Bundle?) {
+                    android.util.Log.d("FRAG", "created ${f::class.java.simpleName} saved=${savedInstanceState != null}")
+                }
+                override fun onFragmentDestroyed(fm: androidx.fragment.app.FragmentManager, f: Fragment) {
+                    android.util.Log.d("FRAG", "destroyed ${f::class.java.simpleName}")
+                }
+            },
+            true
+        )
 
         setSupportActionBar(binding.toolbar)
 
